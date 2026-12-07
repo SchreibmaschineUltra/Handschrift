@@ -305,13 +305,13 @@ const CAV=fs=>`500 ${fs}px Caveat, cursive`;
 /* Zeilen setzen: liefert pro Zeile Glyphen mit x-Position und Zufallsabweichung */
 function layout(W,S,J,measure){
   const o=opts(),R=rng(seed),gap=S*.05*o.LS,sp=S*.24*o.WS,LJ=o.LJ,last={},lines=[];
-  W-=S*2.6*LJ;
+  W-=S*.6*LJ;
   const glyph=c=>{const v=G[c];
     if(v&&v.length){let k=Math.floor(R()*v.length);if(v.length>1&&k===last[c])k=(k+1)%v.length;last[c]=k;const[a,b]=bounds(v[k]);
       return{v:v[k],a,w:(b-a)*S+gap*(1+(R()-.5)*J),rot:(R()-.5)*J*.12,sc:1+(R()-.5)*J*.12,dy:(R()-.5)*J*S*.04}}
     return{c,w:measure(c)+gap,rot:0,sc:1,dy:0}};
   for(const para of $('#txt').value.split('\n')){
-    const p0=lines.length;let line=[],x=0;
+    let line=[],x=0;
     for(const word of para.split(/[ \t\u00a0\u2009\u202f]+/)){
       if(!word)continue;
       const has=c=>G[c]&&G[c].length;
@@ -327,21 +327,15 @@ function layout(W,S,J,measure){
       }
     }
     lines.push(line);
-    lines[p0].p0=true;
   }
-  /* Zeilenanfang: jede Zeile beginnt ein wenig anders, wie von Hand */
-  /* Der linke Rand wandert langsam (wie beim echten Schreiben), springt pro Zeile ein wenig,
-     neue Absätze fangen wieder weiter vorne an; jede Zeile ist zudem minimal schräg */
-  let walk=R()*.4;
+  /* Zeilenanfang: jede Zeile beginnt zufällig ein klein wenig weiter rechts, wie von Hand
+     (bei „natürlich“ etwa 0 bis 3 mm) */
   return lines.map(line=>{
-    if(line.p0)walk*=.5;
-    walk=walk*.55+R()*.45;
-    const tilt=(R()-.5)*.08*LJ;
     let x=0,drift=0;const out=[];
     for(const g of line){if(g.sp){x+=g.sp;continue}
       drift=Math.max(-S*.03,Math.min(S*.03,drift+(R()-.5)*J*S*.01));
-      out.push({...g,x,dy:g.dy+drift+x*tilt});x+=g.w}
-    out.lo=Math.max(0,walk*2.4+(R()-.5)*.7)*S*LJ;
+      out.push({...g,x,dy:g.dy+drift});x+=g.w}
+    out.lo=R()*S*.6*LJ;
     return out});
 }
 function paper(kind,W,H,top,LH,mx,ln){
