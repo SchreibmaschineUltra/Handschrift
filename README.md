@@ -7,6 +7,8 @@ Export als:
 - **PDF** (Notability, Drucken)
 - **PNG** und **PNG transparent**
 
+Außerdem: **Bild oder PDF → GoodNotes** – ein Bild oder jede PDF-Seite wird 1:1 als radierbare GoodNotes-Stiftstriche übernommen (getrennte Knöpfe für Bild und PDF).
+
 Alles läuft im Browser, die Handschrift bleibt auf dem eigenen Gerät.
 
 Der GoodNotes-Export nutzt [goodnotes-codec](https://github.com/Taylor-Nilsen/goodnotes-codec) (MIT-Lizenz, siehe `THIRD_PARTY_LICENSE-goodnotes-codec.txt`). Das Format ist inoffiziell nachgebaut; dieses Projekt ist nicht mit GoodNotes verbunden.
