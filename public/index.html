@@ -181,6 +181,8 @@ Viele liebe Grüße
 Max</textarea>
 <label for="sSize">Schriftgröße: <span id="sizeVal"></span></label><input type="range" id="sSize" min="40" max="160" value="90">
 <p class="hint">Ungefähre Höhe der Großbuchstaben auf dem Papier.</p>
+<label for="sThk">Schriftdicke: <span id="thkVal"></span></label><input type="range" id="sThk" min="30" max="250" step="5" value="100">
+<p class="hint">Wie dick der Stift schreibt. Links dünn wie ein feiner Fineliner, rechts kräftig wie ein dicker Filzstift. Gilt für Vorschau und alle Exporte.</p>
 <label for="sJit">Unregelmäßigkeit: <span id="jitVal"></span></label><input type="range" id="sJit" min="0" max="100" value="45">
 <p class="hint">Wie natürlich die Schrift wirkt: Buchstaben kippen leicht, sind mal größer, mal kleiner und sitzen nicht ganz gerade auf der Linie. Links wirkt es wie gedruckt, rechts wie schnell von Hand geschrieben. „Neu mischen“ würfelt die Abweichungen neu.</p>
 <label for="sLs">Buchstabenabstand: <span id="lsVal"></span></label><input type="range" id="sLs" min="0" max="250" value="100">
@@ -312,7 +314,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&
 /* Ausgabe */
 const out=$('#out'),oc=out.getContext('2d'),wrapEl=$('#outWrap');
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const opts=()=>({S:+$('#sSize').value,J:$('#sJit').value/100,G:.85,SW:1,paper:$('#paper').value,LS:$('#sLs').value/100,WS:$('#sWs').value/100,LJ:$('#sLine').value/100,land:$('#orient').value==='land'});
+const opts=()=>({S:+$('#sSize').value,J:$('#sJit').value/100,G:.85,SW:$('#sThk').value/100,paper:$('#paper').value,LS:$('#sLs').value/100,WS:$('#sWs').value/100,LJ:$('#sLine').value/100,land:$('#orient').value==='land'});
 const CAV=fs=>`500 ${fs}px Caveat, cursive`;
 /* Zeilen setzen: liefert pro Zeile Glyphen mit x-Position und Zufallsabweichung */
 function layout(W,S,J,measure){
@@ -441,14 +443,15 @@ const valShow=()=>{
 const word=(v,t)=>{let n=t[0][1];for(const[x,w]of t)if(v>=x)n=w;return n};
 const LST=[[0,'sehr eng'],[60,'eng'],[85,'natürlich'],[116,'weit'],[160,'sehr weit']];
 const LNT=[[0,'ganz gerade'],[15,'fast gerade'],[30,'natürlich'],[66,'locker'],[86,'sehr locker']];
-const spShow=()=>{$('#lsVal').textContent=word(+$('#sLs').value,LST);$('#wsVal').textContent=word(+$('#sWs').value,LST);
+const THK=[[0,'sehr dünn'],[55,'dünn'],[85,'normal'],[121,'dick'],[171,'sehr dick']];
+const spShow=()=>{$('#thkVal').textContent=word(+$('#sThk').value,THK)+' ('+$('#sThk').value+' %)';$('#lsVal').textContent=word(+$('#sLs').value,LST);$('#wsVal').textContent=word(+$('#sWs').value,LST);
   $('#lineVal').textContent=word(+$('#sLine').value,LNT);$('#mlVal').textContent=$('#sMl').value+' mm'};
 /* Einstellungen merken */
-const KEEP=['#sSize','#sJit','#sLs','#sWs','#sLine','#sMl','#orient'];
+const KEEP=['#sSize','#sThk','#sJit','#sLs','#sWs','#sLine','#sMl','#orient'];
 try{const v=JSON.parse(localStorage.getItem('hs-opts')||'{}');for(const id of KEEP)if(v[id]!=null)$(id).value=v[id]}catch(e){}
 const keep=()=>{try{const v={};for(const id of KEEP)v[id]=$(id).value;localStorage.setItem('hs-opts',JSON.stringify(v))}catch(e){}};
 valShow();spShow();
-for(const id of['#txt','#sSize','#sJit','#paper','#sLs','#sWs','#sLine','#sMl','#orient'])$(id).addEventListener('input',()=>{valShow();spShow();keep();render()});
+for(const id of['#txt','#sSize','#sThk','#sJit','#paper','#sLs','#sWs','#sLine','#sMl','#orient'])$(id).addEventListener('input',()=>{valShow();spShow();keep();render()});
 $('#orient').addEventListener('change',()=>{keep();render()});
 $('#bStd').onclick=()=>{$('#sLs').value=100;$('#sWs').value=100;$('#sLine').value=45;spShow();keep();render()};
 try{const v=localStorage.getItem('hs-gnsize');if(v)$('#gnSize').value=v}catch(e){}
