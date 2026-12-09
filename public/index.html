@@ -86,7 +86,10 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .alt button:not(.pri):not(.key){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
 .alt a{color:#fff}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 4px}
-textarea{width:100%;min-height:150px;font:16px/1.5 Figtree,system-ui,sans-serif;padding:12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea{width:100%;min-height:150px;font:16px/1.5 Figtree,system-ui,sans-serif;padding:12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;display:block}
+.grip{display:flex;align-items:center;justify-content:center;height:30px;margin:-4px 0 8px;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.grip i{display:block;width:64px;height:6px;border-radius:3px;background:var(--line)}
+.grip:hover i,.grip.on i{background:var(--ribbon)}
 input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
 select{width:100%;background:var(--bg)}
 .hint{font-size:13px;color:var(--mute);margin:2px 0 0;line-height:1.45}
@@ -179,6 +182,7 @@ vielen Dank für das schöne Paket! Die Kekse waren nach zwei Tagen schon weg. I
 
 Viele liebe Grüße
 Max</textarea>
+<div class="grip" id="txtGrip" role="separator" aria-label="Textfeld nach unten ziehen, um es zu vergrößern" title="Nach unten ziehen zum Vergrößern"><i></i></div>
 <label for="sSize">Schriftgröße: <span id="sizeVal"></span></label><input type="range" id="sSize" min="40" max="160" value="90">
 <p class="hint">Ungefähre Höhe der Großbuchstaben auf dem Papier.</p>
 <label for="sThk">Schriftdicke: <span id="thkVal"></span></label><input type="range" id="sThk" min="30" max="250" step="5" value="100">
@@ -446,6 +450,14 @@ const LNT=[[0,'ganz gerade'],[15,'fast gerade'],[30,'natürlich'],[66,'locker'],
 const THK=[[0,'sehr dünn'],[55,'dünn'],[85,'normal'],[121,'dick'],[171,'sehr dick']];
 const spShow=()=>{$('#thkVal').textContent=word(+$('#sThk').value,THK)+' ('+$('#sThk').value+' %)';$('#lsVal').textContent=word(+$('#sLs').value,LST);$('#wsVal').textContent=word(+$('#sWs').value,LST);
   $('#lineVal').textContent=word(+$('#sLine').value,LNT);$('#mlVal').textContent=$('#sMl').value+' mm'};
+/* Textfeld am Griff nach unten größer ziehen (auch mit Finger/Stift) */
+(()=>{const t=$('#txt'),g=$('#txtGrip');let y0=0,h0=0,id=null;
+  try{const v=+localStorage.getItem('hs-txth');if(v>=150)t.style.height=v+'px'}catch(e){}
+  g.addEventListener('pointerdown',e=>{id=e.pointerId;y0=e.clientY;h0=t.offsetHeight;g.setPointerCapture(id);g.classList.add('on');e.preventDefault()});
+  g.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;t.style.height=Math.max(150,h0+e.clientY-y0)+'px'});
+  const end=e=>{if(e.pointerId!==id)return;id=null;g.classList.remove('on');try{localStorage.setItem('hs-txth',t.offsetHeight)}catch(x){}};
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('dblclick',()=>{t.style.height=Math.max(150,t.scrollHeight+4)+'px';try{localStorage.setItem('hs-txth',t.offsetHeight)}catch(x){}})})();
 /* Einstellungen merken */
 const KEEP=['#sSize','#sThk','#sJit','#sLs','#sWs','#sLine','#sMl','#orient'];
 try{const v=JSON.parse(localStorage.getItem('hs-opts')||'{}');for(const id of KEEP)if(v[id]!=null)$(id).value=v[id]}catch(e){}
