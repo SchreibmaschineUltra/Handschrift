@@ -4,7 +4,8 @@ Schreib dein Alphabet einmal mit Finger oder Stift, danach erscheint jeder getip
 
 Export als:
 - **GoodNotes (radierbar)**: echte Kugelschreiber-Striche, in GoodNotes über *Neu → Importieren* öffnen
-- **PDF** (Notability, Drucken)
+- **Notability** (PDF zum Importieren in Notability)
+- **PDF** (Drucken, andere Apps)
 - **PNG** und **PNG transparent**
 
 Außerdem: **Bild oder PDF → GoodNotes** – ein Bild oder jede PDF-Seite wird 1:1 als radierbare GoodNotes-Stiftstriche übernommen (getrennte Knöpfe für Bild und PDF).

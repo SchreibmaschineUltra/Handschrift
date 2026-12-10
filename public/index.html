@@ -216,6 +216,7 @@ Max</textarea>
 <h2>3 · Exportieren</h2>
 <div class="keys">
 <button class="key red" id="eGn"><b>GoodNotes</b><small><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</small></button>
+<button class="key" id="eNb"><b>Notability</b><small><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</small></button>
 <button class="key" id="ePdf"><b>PDF</b><small><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</small></button>
 <button class="key" id="ePng"><b>PNG</b><small><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</small></button>
 <button class="key" id="eTr"><b>PNG<br>transparent</b><small><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</small></button>
@@ -511,6 +512,7 @@ async function saveFile(name,data,ok){
 }
 function showImg(c){const box=$('#imgBox');box.innerHTML='<p class="note">Lange drücken oder Rechtsklick → „Bild speichern“.</p>';const im=new Image();im.alt='Dein Text als Bild';im.src=c.toDataURL('image/png');box.appendChild(im)}
 $('#ePdf').onclick=()=>{const p=makePdf();saveFile(`Handschrift-${stamp()}.pdf`,p.bytes,`PDF mit ${p.pages} Seite${p.pages>1?'n':''} gespeichert.`)};
+$('#eNb').onclick=()=>{const p=makePdf();saveFile(`Handschrift-${stamp()}-Notability.pdf`,p.bytes,`Für Notability gespeichert (${p.pages} Seite${p.pages>1?'n':''}). In Notability über „Importieren“ öffnen.`)};
 for(const[id,tr]of[['#ePng',false],['#eTr',true]])$(id).onclick=()=>{const c=bigCanvas(tr);
   if(IN_CLAUDE&&!dl){showImg(c);em('');return}
   c.toBlob(b=>{if(b)saveFile(`Handschrift-${stamp()}${tr?'-transparent':''}.png`,b,'Bild gespeichert.')},'image/png')};
